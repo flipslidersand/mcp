@@ -52,6 +52,8 @@ jobs:
           pnpm run build
           pnpm rebuild # To create bin links
       - name: E2E tests
+        # This fork has no ANTHROPIC_API_KEY secret; skip instead of failing.
+        if: env.ANTHROPIC_API_KEY != ''
         run: pnpm --filter @supabase/mcp-server-supabase test:e2e
   ui-test:
     timeout-minutes: 10
