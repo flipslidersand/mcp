@@ -5,7 +5,7 @@ on:
 
 jobs:
   check:
-    runs-on: ubuntu-26.04
+    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-26.04' || vars.GATE_RUNNER || 'ubuntu-26.04' }}
     permissions:
       contents: read
       pull-requests: read
