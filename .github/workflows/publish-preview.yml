@@ -13,7 +13,7 @@ jobs:
       github.repository == 'supabase/mcp' &&
       github.event_name == 'pull_request' &&
       contains(github.event.pull_request.labels.*.name, 'publish-preview')
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.GATE_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1

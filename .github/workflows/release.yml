@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   release-please:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.GATE_RUNNER || 'ubuntu-latest' }}
     outputs:
       released: ${{ steps.release.outputs['packages/mcp-server-supabase--release_created'] }}
       tag: ${{ steps.release.outputs['packages/mcp-server-supabase--tag_name'] }}
@@ -223,7 +223,7 @@ jobs:
   published:
     needs: release-please
     if: needs.release-please.outputs.released == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || vars.GATE_RUNNER || 'ubuntu-latest' }}
     permissions: {}
     environment: production
     steps:
